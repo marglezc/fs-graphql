@@ -20,15 +20,15 @@ const Authors = (props) => {
   }
 
   const authors = result.data.allAuthors
+  const selectedName = name || (authors.length > 0 ? authors[0].name : '')
 
   const submit = (event) => {
     event.preventDefault()
 
     editAuthor({
-      variables: { name, setBornTo: Number(born) },
+      variables: { name: selectedName, setBornTo: Number(born) },
     })
 
-    setName('')
     setBorn('')
   }
 
@@ -57,10 +57,16 @@ const Authors = (props) => {
         <div>
           <label>
             name
-            <input
-              value={name}
+            <select
+              value={selectedName}
               onChange={({ target }) => setName(target.value)}
-            />
+            >
+              {authors.map((a) => (
+                <option key={a.id} value={a.name}>
+                  {a.name}
+                </option>
+              ))}
+            </select>
           </label>
         </div>
         <div>
