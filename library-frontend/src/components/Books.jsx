@@ -8,6 +8,7 @@ const Books = (props) => {
   const allBooksResult = useQuery(ALL_BOOKS)
   const filteredResult = useQuery(ALL_BOOKS, {
     variables: { genre: selectedGenre },
+    fetchPolicy: 'cache-and-network',
   })
 
   if (!props.show) {
