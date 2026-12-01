@@ -36,7 +36,7 @@ jobs:
 
       - name: Run E2E tests
         working-directory: tests-chapter5
-        run: npx playwright test
+        run: node -e "require('mongodb-memory-server').MongoMemoryServer.create().then(s => s.stop())" && npx playwright test
 
       - name: Upload test report
         uses: actions/upload-artifact@v4
